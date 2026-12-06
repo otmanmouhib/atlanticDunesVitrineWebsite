@@ -6,13 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "seed:db": "node --require ts-node/register scripts/seedMongo.js",
     "seed:db:reset": "node --require ts-node/register scripts/seedMongo.js --reset"
   },
   "dependencies": {
     "mongodb": "^5.9.0",
-    "next": "14.2.5",
+    "next": "^16.5.0",
     "react": "18.3.1",
     "react-dom": "18.3.1"
   },
@@ -21,8 +21,8 @@
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
     "autoprefixer": "^10.4.19",
-    "eslint": "^8.57.0",
-    "eslint-config-next": "14.2.5",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "^16.5.0",
     "postcss": "^8.4.35",
     "tailwindcss": "^3.4.4",
     "ts-node": "^10.9.1",

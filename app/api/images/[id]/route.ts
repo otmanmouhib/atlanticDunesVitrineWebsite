@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { getImageById } from "@/lib/db";
 
-export async function GET(_: Request, { params }: { params: { id: string } }) {
-  const imageId = params.id;
+export async function GET(_: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id: imageId } = await params;
   if (!imageId) {
     return new NextResponse("Image ID is required", { status: 400 });
   }

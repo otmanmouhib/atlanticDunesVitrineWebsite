@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import type { Pole, DomainTag, BoutiqueCategory, NewsCategory } from "@/lib/db";
 
@@ -47,6 +47,15 @@ export default function Header({ serviceCategories, productCategories, boutiqueC
   const [openMobileSection, setOpenMobileSection] = useState<"none" | "services" | "products" | "boutique" | "news">("none");
   const headerRef = useRef<HTMLElement | null>(null);
 
+  const closeAllMenus = useCallback(() => {
+    setOpenMenu("none");
+    setOpenServicePole(null);
+    setOpenProductPole(null);
+    setOpenBoutiqueCategory(null);
+    setOpenMobileSection("none");
+    setIsOpen(false);
+  }, []);
+
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (!headerRef.current) return;
@@ -61,7 +70,7 @@ export default function Header({ serviceCategories, productCategories, boutiqueC
     }
 
     return;
-  }, [openMenu, isOpen]);
+  }, [closeAllMenus, openMenu, isOpen]);
 
   const toggleMenu = (menu: "products" | "services" | "boutique" | "news") => {
     setOpenMenu((current) => {
@@ -92,15 +101,6 @@ export default function Header({ serviceCategories, productCategories, boutiqueC
 
   const toggleMobileSection = (section: "services" | "products" | "boutique" | "news") => {
     setOpenMobileSection((current) => (current === section ? "none" : section));
-  };
-
-  const closeAllMenus = () => {
-    setOpenMenu("none");
-    setOpenServicePole(null);
-    setOpenProductPole(null);
-    setOpenBoutiqueCategory(null);
-    setOpenMobileSection("none");
-    setIsOpen(false);
   };
 
   const openMobileMenu = () => {
